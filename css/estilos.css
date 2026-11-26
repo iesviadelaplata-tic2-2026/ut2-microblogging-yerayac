@@ -4,10 +4,9 @@
    Solo usa propiedades que ya conoces de la UT1. Para personalizar tu
    bitácora, empieza por los colores. Estos son los de la plantilla:
 
-     #1e293b  azul muy oscuro  → fondo de la cabecera y del pie
-     #478ac9  azul             → enlaces y etiquetas (#)
-     #db545a  coral            → tipo de post (Texto, Foto, Cita...)
-     #f2f5f8  gris muy claro   → fondo de la página
+     #0f1923  azul oscuro      → fondo de la cabecera y del pie
+     #ff4655  rojo Valorant     → enlaces y etiquetas (#)
+     #ece8e1  crema             → fondo de la página
      #6b7280  gris             → textos secundarios (fecha, alias, pie de foto)
 
    Busca cada código con Ctrl+F y cámbialo por el color que quieras.
@@ -27,12 +26,12 @@ body {
   font-family: "Segoe UI", Verdana, Arial, sans-serif;
   font-size: 16px;
   color: #111827;
-  background-color: #f2f5f8;
+  background-color: #ece8e1;
 }
 
 a:link,
 a:visited {
-  color: #478ac9;
+  color: #ff4655;
   text-decoration: none;
 }
 
@@ -47,7 +46,7 @@ a:active {
    ========================================================================== */
 
 .cabecera {
-  background-color: #1e293b;
+  background-color: #0f1923;
   color: #ffffff;
   text-align: center;
   padding: 60px 20px;
@@ -55,7 +54,7 @@ a:active {
 
 .cabecera .lema {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: #ff4655;
   padding: 4px 14px;
   font-size: 0.8rem;
   font-weight: bold;
@@ -68,7 +67,7 @@ a:active {
 }
 
 .cabecera p {
-  color: #cbd5e1;
+  color: #ece8e1;
   font-size: 1.1rem;
 }
 
@@ -100,7 +99,7 @@ a:active {
 
 /* Al pasar el ratón, la línea inferior se pinta del color de los enlaces */
 .post:hover {
-  border-bottom-color: #478ac9;
+  border-bottom-color: #ff4655;
 }
 
 /* Autor del post */
@@ -117,7 +116,7 @@ a:active {
 
 /* Tipo de post: Texto, Foto, Cita, Enlace, Diálogo, Vídeo, Música */
 .tipo {
-  background-color: #db545a;
+  background-color: #ff4655;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: bold;
@@ -184,7 +183,7 @@ a:active {
    ========================================================================== */
 
 .post blockquote {
-  border-left: 4px solid #db545a;
+  border-left: 4px solid #ff4655;
   padding: 10px 20px;
   margin-bottom: 12px;
   font-size: 1.15rem;
@@ -211,7 +210,7 @@ a:active {
 }
 
 .dialogo strong {
-  color: #478ac9;
+  color: #ff4655;
 }
 
 
@@ -237,8 +236,8 @@ a:active {
    ========================================================================== */
 
 .pie {
-  background-color: #1e293b;
-  color: #cbd5e1;
+  background-color: #0f1923;
+  color: #ece8e1;
   text-align: center;
   font-size: 0.85rem;
   padding: 30px 20px;
