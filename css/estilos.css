@@ -1,249 +1,302 @@
-/* ==========================================================================
-   ESTILOS DE LA BITÁCORA — Plantilla de la UT2 (Microblogging)
 
-   Solo usa propiedades que ya conoces de la UT1. Para personalizar tu
-   bitácora, empieza por los colores. Estos son los de la plantilla:
-
-     #0f1923  azul oscuro      → fondo de la cabecera y del pie
-     #ff4655  rojo Valorant     → enlaces y etiquetas (#)
-     #ece8e1  crema             → fondo de la página
-     #6b7280  gris             → textos secundarios (fecha, alias, pie de foto)
-
-   Busca cada código con Ctrl+F y cámbialo por el color que quieras.
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. BASE
-   ========================================================================== */
+/* ESTILOS GENERALES */
 
 * {
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Verdana, Arial, sans-serif;
-  font-size: 16px;
-  color: #111827;
-  background-color: #ece8e1;
+    background: #101012;
+    color: #eeeeee;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
 }
 
-a:link,
-a:visited {
-  color: #ff4655;
-  text-decoration: none;
-}
-
-a:hover,
-a:active {
-  text-decoration: underline;
-}
-
-
-/* ==========================================================================
-   2. CABECERA DE LA BITÁCORA
-   ========================================================================== */
+/* CABECERA */
 
 .cabecera {
-  background-color: #0f1923;
-  color: #ffffff;
-  text-align: center;
-  padding: 60px 20px;
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(135deg, #080808, #292929);
+    border-bottom: 4px solid #ed142b;
 }
 
-.cabecera .lema {
-  color: #ffffff;
-  background-color: #ff4655;
-  padding: 4px 14px;
-  font-size: 0.8rem;
-  font-weight: bold;
+.lema {
+    display: inline-block;
+    color: white;
+    border: 1px solid #ed142b;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .cabecera h1 {
-  font-size: 2.6rem;
-  margin-top: 20px;
-  margin-bottom: 10px;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.cabecera h1 span {
+    color: #ed142b;
 }
 
 .cabecera p {
-  color: #ece8e1;
-  font-size: 1.1rem;
+    color: #cccccc;
+    font-size: 18px;
+    margin-top: 10px;
 }
 
-
-/* ==========================================================================
-   3. TIMELINE (columna central con los posts)
-   ========================================================================== */
+/* PUBLICACIONES */
 
 .timeline {
-  width: 90%;
-  margin: 40px auto;
-  /* En pantallas grandes, la columna queda muy ancha. Si quieres limitarla,
-     quita el comentario de la línea siguiente (max-width es una propiedad nueva):
-  max-width: 680px; */
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
-
-
-/* ==========================================================================
-   4. POST
-   ========================================================================== */
 
 .post {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-bottom: 4px solid #e5e7eb;
-  padding: 24px;
-  margin-bottom: 30px;
+    background: #1b1b1f;
+    border: 1px solid #35353a;
+    border-left: 4px solid #ed142b;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    transition: .3s;
 }
 
-/* Al pasar el ratón, la línea inferior se pinta del color de los enlaces */
 .post:hover {
-  border-bottom-color: #ff4655;
+    border-left-color: #ff4655;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(237,20,43,.12);
 }
 
-/* Autor del post */
+/* CABECERA DE LOS POSTS */
+
+.post-cabecera {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
 .post-cabecera h2 {
-  font-size: 1.1rem;
+    font-size: 17px;
+    color: white;
 }
 
-/* Alias, fecha y tipo de post */
 .meta {
-  color: #6b7280;
-  font-size: 0.85rem;
-  margin-bottom: 16px;
+    color: #999999;
+    font-size: 13px;
 }
 
-/* Tipo de post: Texto, Foto, Cita, Enlace, Diálogo, Vídeo, Música */
 .tipo {
-  background-color: #ff4655;
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: bold;
-  padding: 3px 10px;
-  margin-left: 6px;
+    margin-left: auto;
+    background: #d90020;
+    color: white;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-/* Texto del post */
-.post p {
-  margin-bottom: 12px;
+/* TEXTO DE LOS POSTS */
+
+.post > p {
+    color: #dddddd;
+    margin-bottom: 14px;
+    font-size: 15px;
 }
 
-/* Etiquetas (#) */
-.etiqueta {
-  font-weight: bold;
-}
+/* IMÁGENES */
 
-
-/* ==========================================================================
-   5. MULTIMEDIA
-   ========================================================================== */
-
-/* Foto con su pie (autor y licencia) */
 .post-imagen {
-  position: relative;
-  margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
 .post-imagen img {
-  width: 100%;
-}
-
-/* Tipo de post flotando sobre la foto */
-.post-imagen .tipo {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  margin-left: 0;
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 9px;
 }
 
 .post-imagen figcaption {
-  color: #6b7280;
-  font-size: 0.8rem;
-  font-style: italic;
-  margin-top: 6px;
+    color: #aaaaaa;
+    font-size: 12px;
+    margin-top: 8px;
 }
 
-/* Vídeo y música insertados */
-.post iframe,
-.post video,
-.post audio {
-  width: 100%;
-  margin-bottom: 12px;
+.post-imagen figcaption a {
+    color: #ff4655;
 }
 
-.post iframe {
-  height: 320px;
-  border: 0;
+/* ETIQUETAS */
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
 }
 
-
-/* ==========================================================================
-   6. CITA Y DIÁLOGO
-   ========================================================================== */
-
-.post blockquote {
-  border-left: 4px solid #ff4655;
-  padding: 10px 20px;
-  margin-bottom: 12px;
-  font-size: 1.15rem;
-  font-style: italic;
-  background-color: #f9fafb;
+.etiquetas a {
+    background: #29292e;
+    color: #ff4655;
+    border: 1px solid #444;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-decoration: none;
 }
 
-.post blockquote p {
-  margin-bottom: 6px;
+.etiquetas a:hover {
+    background: #ed142b;
+    color: white;
 }
 
-/* Autor de la cita */
-.post blockquote footer {
-  color: #6b7280;
-  font-size: 0.9rem;
-  font-style: normal;
-}
-
-/* Diálogo: cada intervención en un párrafo; el nombre, en <strong> */
-.dialogo p {
-  padding-left: 12px;
-  border-left: 2px solid #e5e7eb;
-  margin-bottom: 8px;
-}
-
-.dialogo strong {
-  color: #ff4655;
-}
-
-
-/* ==========================================================================
-   7. PIE DEL POST (interacciones)
-   ========================================================================== */
+/* PIE DE LOS POSTS */
 
 .post-pie {
-  border-top: 1px solid #e5e7eb;
-  padding-top: 12px;
-  margin-top: 4px;
-  color: #6b7280;
-  font-size: 0.9rem;
+    border-top: 1px solid #393939;
+    padding-top: 12px;
+    margin-top: 17px;
+    color: #aaaaaa;
+    font-size: 13px;
 }
 
-.post .post-pie p {
-  margin-bottom: 0;
+/* CITAS */
+
+blockquote {
+    background: #29292e;
+    border-left: 4px solid #ed142b;
+    padding: 20px;
+    border-radius: 7px;
+    margin-bottom: 15px;
 }
 
+blockquote p {
+    font-size: 22px;
+    font-weight: bold;
+    font-style: italic;
+}
 
-/* ==========================================================================
-   8. PIE DE LA PÁGINA
-   ========================================================================== */
+blockquote footer {
+    color: #ff4655;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* ENLACES */
+
+.enlace {
+    display: inline-block;
+    background: #d90020;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.enlace:hover {
+    background: white;
+    color: #d90020;
+}
+
+/* VÍDEO */
+
+.video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 15px 0;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* MÚSICA */
+
+.spotify {
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* PIE DE PÁGINA */
 
 .pie {
-  background-color: #0f1923;
-  color: #ece8e1;
-  text-align: center;
-  font-size: 0.85rem;
-  padding: 30px 20px;
+    background: #080808;
+    border-top: 3px solid #ed142b;
+    text-align: center;
+    padding: 25px 15px;
+    color: #bbbbbb;
+    font-size: 14px;
 }
 
-.pie a:link,
-.pie a:visited {
-  color: #ffffff;
+.pie p {
+    margin: 5px;
+}
+
+.pie p:last-child {
+    color: #ed142b;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+
+    .cabecera {
+        padding: 40px 15px;
+    }
+
+    .cabecera p {
+        font-size: 15px;
+    }
+
+    .timeline {
+        padding: 0 12px;
+        margin: 25px auto;
+    }
+
+    .post {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .post-cabecera {
+        gap: 7px;
+    }
+
+    .post-cabecera h2 {
+        font-size: 15px;
+    }
+
+    .tipo {
+        font-size: 11px;
+    }
+
+    .post-imagen img {
+        max-height: 280px;
+    }
+
+    blockquote p {
+        font-size: 18px;
+    }
 }
